@@ -1,0 +1,864 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4. Data Transformations &#8212; MICB 205 Unit 1 Textbook</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/togglebutton.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '4_transformation';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="5. Data Summarization" href="5_summary.html" />
+    <link rel="prev" title="3. Basics of R (Review from DSCI 100)" href="3_basic_r.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Logo image"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Logo image"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Welcome to the MICB 205 Unit 1 Textbook
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_data_features.html">1. Features of Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="2_rstudio.html">2. Getting started in R and RStudio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_basic_r.html">3. Basics of R (Review from DSCI 100)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">4. Data Transformations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="5_summary.html">5. Data Summarization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6_ggplot.html">6. Graphing in R using ggplot2</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2F4_transformation.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/4_transformation.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+<script>
+document.write(`
+  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
+    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
+    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
+  </button>
+`);
+</script>
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4. Data Transformations</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#filtering-or-subsetting-your-data">Filtering or subsetting your data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#confounding-variables">Confounding variables</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pivoting-your-data">Pivoting your data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dealing-with-missing-values">Dealing with missing values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mutating-data">Mutating data</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
+  <div class="tex2jax_ignore mathjax_ignore section" id="data-transformations">
+<h1>4. Data Transformations<a class="headerlink" href="#data-transformations" title="Permalink to this heading">#</a></h1>
+<p>When you start to consider how to address a research question using your dataset, you may realize that the data is not necessarily in a format where you can directly answer the research question right away. There may be things that need to be considered such as filtering (do you keep all the samples or just focus on the relevant ones), dealing with missing values (also called NAs), pivoting your table so the data flows in a longer or wider format, creating a new column based on data from other columns, etc. In this section, we will explore some common transformation activities; but how you transform the data is hugely dependent on the data you have and your research question(s).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Missing values or NAs are treated as special objects in R. There are often specialized functions to identify and remove them (eg. isna(), na.rm()). We’ll look at different ways to deal with NAs in class.</p>
+</div>
+<div class="section" id="filtering-or-subsetting-your-data">
+<h2>Filtering or subsetting your data<a class="headerlink" href="#filtering-or-subsetting-your-data" title="Permalink to this heading">#</a></h2>
+<p>One of the first things that we often have to think about with data is whether or not we need the whole dataset or just a part of it. Recall the MS data from section 1:</p>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Weight (kg)</p></th>
+<th class="head"><p>Height (cm)</p></th>
+<th class="head"><p>BMI</p></th>
+<th class="head"><p>Year of Onset</p></th>
+<th class="head"><p>Disease</p></th>
+<th class="head"><p>Disease Course</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>83</p></td>
+<td><p>177.8</p></td>
+<td><p>26.2551546</p></td>
+<td><p>2012</p></td>
+<td><p>MS</p></td>
+<td><p>RRMS</p></td>
+</tr>
+<tr class="row-odd"><td><p>83</p></td>
+<td><p>177.8</p></td>
+<td><p>26.2551546</p></td>
+<td><p>2012</p></td>
+<td><p>MS</p></td>
+<td><p>RRMS</p></td>
+</tr>
+<tr class="row-even"><td><p>93.9</p></td>
+<td><p>177.8</p></td>
+<td><p>29.7031206</p></td>
+<td><p>2010</p></td>
+<td><p>MS</p></td>
+<td><p>PPMS</p></td>
+</tr>
+<tr class="row-odd"><td><p>93.9</p></td>
+<td><p>177.8</p></td>
+<td><p>29.7031206</p></td>
+<td><p>2010</p></td>
+<td><p>MS</p></td>
+<td><p>PPMS</p></td>
+</tr>
+<tr class="row-even"><td><p>71.7</p></td>
+<td><p>162.2</p></td>
+<td><p>27.253197</p></td>
+<td><p>2016</p></td>
+<td><p>MS</p></td>
+<td><p>RRMS</p></td>
+</tr>
+<tr class="row-odd"><td><p>71.7</p></td>
+<td><p>162.2</p></td>
+<td><p>27.253197</p></td>
+<td><p>2016</p></td>
+<td><p>MS</p></td>
+<td><p>RRMS</p></td>
+</tr>
+<tr class="row-even"><td><p>62.6</p></td>
+<td><p>157.5</p></td>
+<td><p>25.2355757</p></td>
+<td><p>2006</p></td>
+<td><p>MS</p></td>
+<td><p>PPMS</p></td>
+</tr>
+<tr class="row-odd"><td><p>62.6</p></td>
+<td><p>157.5</p></td>
+<td><p>25.2355757</p></td>
+<td><p>2006</p></td>
+<td><p>MS</p></td>
+<td><p>PPMS</p></td>
+</tr>
+</tbody>
+</table>
+<p>Recall that this data has duplicates in the form of technical replicates. If we don’t correct for this, our analysis would <em>falsely</em> seem like it has double the number of samples than it really does. So, to account for this, we will need to filter the data to include only one unique entry per patient.</p>
+<p>In other situations, there may just be “irrelevant” groups or data points that you need to remove. For example, let’s consider this HIV data below. If researchers wanted to know if a particular treatment (in this case, antiretroviral treatment (ART)) is working, they don’t actually need the HIV Negative cohort because they do not and will not need the treatment.</p>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="head"><p>HIV_Status</p></th>
+<th class="head"><p>Age</p></th>
+<th class="head"><p>CD4_Count</p></th>
+<th class="head"><p>Viral_Load</p></th>
+<th class="head"><p>ART_Start</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Positive</p></td>
+<td><p>37</p></td>
+<td><p>176</p></td>
+<td><p>3662</p></td>
+<td><p>2018</p></td>
+</tr>
+<tr class="row-odd"><td><p>Negative</p></td>
+<td><p>36</p></td>
+<td><p>NA</p></td>
+<td><p>NA</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-even"><td><p>Positive</p></td>
+<td><p>24</p></td>
+<td><p>251</p></td>
+<td><p>28986</p></td>
+<td><p>2018</p></td>
+</tr>
+<tr class="row-odd"><td><p>Negative</p></td>
+<td><p>47</p></td>
+<td><p>NA</p></td>
+<td><p>NA</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-even"><td><p>Positive</p></td>
+<td><p>40</p></td>
+<td><p>303</p></td>
+<td><p>738</p></td>
+<td><p>2012</p></td>
+</tr>
+<tr class="row-odd"><td><p>Negative</p></td>
+<td><p>26</p></td>
+<td><p>NA</p></td>
+<td><p>NA</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-even"><td><p>Positive</p></td>
+<td><p>41</p></td>
+<td><p>66</p></td>
+<td><p>520542</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-odd"><td><p>Positive</p></td>
+<td><p>59</p></td>
+<td><p>389</p></td>
+<td><p>ND</p></td>
+<td><p>2008</p></td>
+</tr>
+<tr class="row-even"><td><p>Positive</p></td>
+<td><p>44</p></td>
+<td><p>120</p></td>
+<td><p>2747</p></td>
+<td><p>2018</p></td>
+</tr>
+<tr class="row-odd"><td><p>Positive</p></td>
+<td><p>44</p></td>
+<td><p>575</p></td>
+<td><p>ND</p></td>
+<td><p>2008</p></td>
+</tr>
+<tr class="row-even"><td><p>Positive</p></td>
+<td><p>48</p></td>
+<td><p>10</p></td>
+<td><p>15795</p></td>
+<td><p>2018</p></td>
+</tr>
+</tbody>
+</table>
+<p>In order to filter out the HIV Negative patients, you can use the following code:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># Use the base R function subset()
+# Assume data is the table above
+subset(data, data$HIV_Status == &quot;Positive&quot;)
+
+# Alternatively use the tidyverse function, filter()
+filter(data, HIV_Status == &quot;Positive&quot;)
+</pre></div>
+</div>
+<div class="section" id="confounding-variables">
+<h3>Confounding variables<a class="headerlink" href="#confounding-variables" title="Permalink to this heading">#</a></h3>
+<p>When analyzing your data in the context of a research question, you often have to consider <strong>confounding variable(s)</strong> in your analysis. Confounding variables are often variables not directly relevant to your research question that could affect the outcome. For example, if you knew already that patients over 40 years old do not respond well to ART, your responses to the treatment (likely looking at CD4_Count and Viral_Load) would be biased by the effects of patients over 40. In this situation, it may be best to consider patients under 40 separately from those over 40 since you know that age can affect the treatment. Combining all age groups together would make it unclear whether the outcome (improved CD4 count and viral load) that you are observing is truly because of the treatment alone or discrepancies with age.</p>
+</div>
+</div>
+<div class="section" id="pivoting-your-data">
+<h2>Pivoting your data<a class="headerlink" href="#pivoting-your-data" title="Permalink to this heading">#</a></h2>
+<p>Often times, it is more intuitive to collect data in a way where we separate our experimental groups per column than our samples per rows. For example, when we measure the minimum inhibitory concentrations (MIC) of different bacterial species to an antibiotic to see which species is more resistant, we collect it like this:</p>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Sample</p></th>
+<th class="head"><p>Pseudomonas</p></th>
+<th class="head"><p>E_coli</p></th>
+<th class="head"><p>Salmonella</p></th>
+<th class="head"><p>Listeria</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sample_1</p></td>
+<td><p>32</p></td>
+<td><p>12</p></td>
+<td><p>48</p></td>
+<td><p>24</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sample_2</p></td>
+<td><p>32</p></td>
+<td><p>8</p></td>
+<td><p>48</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>Sample_3</p></td>
+<td><p>48</p></td>
+<td><p>12</p></td>
+<td><p>12</p></td>
+<td><p>24</p></td>
+</tr>
+</tbody>
+</table>
+<p>But the above table, although it is fine as it is for collecting data, is not in a <strong>tidy data</strong> format. <em>Untidy</em> data doesn’t mean that the data is not clean, but it basically means that it is not in a format that works well for R or other data science tools. In order for you to effectively work with this data in R, it needs to be <em>tidy</em> meaning that each column is a different variable and each row is an observation where each cell basically shows one unique observation. In this case, all columns actually show the same measurement (ie. MIC). In order to <em>tidy</em> the data, we need to pivot this table longer.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Use these functions from the tidyverse package</span>
+<span class="c1"># Create the table shown above as wide data</span>
+<span class="n">wide_data</span> <span class="o">&lt;-</span> <span class="n">data</span><span class="o">.</span><span class="n">frame</span><span class="p">(</span>
+  <span class="n">Sample</span> <span class="o">=</span> <span class="n">c</span><span class="p">(</span><span class="s2">&quot;Sample_1&quot;</span><span class="p">,</span> <span class="s2">&quot;Sample_2&quot;</span><span class="p">,</span> <span class="s2">&quot;Sample_3&quot;</span><span class="p">),</span>
+  <span class="n">Pseudomonas</span> <span class="o">=</span> <span class="n">c</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">48</span><span class="p">),</span>
+  <span class="n">E_coli</span> <span class="o">=</span> <span class="n">c</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span>
+  <span class="n">Salmonella</span> <span class="o">=</span> <span class="n">c</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span>
+  <span class="n">Listeria</span> <span class="o">=</span> <span class="n">c</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="c1"># Pivot longer</span>
+<span class="n">long_data</span> <span class="o">&lt;-</span> <span class="n">wide_data</span> <span class="o">|&gt;</span>
+  <span class="n">pivot_longer</span><span class="p">(</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="o">-</span><span class="n">Sample</span><span class="p">,</span>
+    <span class="n">names_to</span> <span class="o">=</span> <span class="s2">&quot;Bacteria&quot;</span><span class="p">,</span>
+    <span class="n">values_to</span> <span class="o">=</span> <span class="s2">&quot;Count&quot;</span>
+  <span class="p">)</span>
+
+<span class="c1"># Here is the code for pivoting the table back to a wider format</span>
+<span class="n">pivot_wider</span><span class="p">(</span><span class="n">names_from</span> <span class="o">=</span> <span class="n">Bacteria</span><span class="p">,</span> <span class="n">values_from</span> <span class="o">=</span> <span class="n">Count</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>After pivoting it longer, you will get a table that looks more like this. This isn’t really a more intuitive way to collect the data but it does work better in R.</p>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Sample</p></th>
+<th class="head"><p>Bacteria</p></th>
+<th class="head"><p>Count</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sample_1</p></td>
+<td><p>Pseudomonas</p></td>
+<td><p>32</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sample_1</p></td>
+<td><p>E_coli</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>Sample_1</p></td>
+<td><p>Salmonella</p></td>
+<td><p>48</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sample_1</p></td>
+<td><p>Listeria</p></td>
+<td><p>24</p></td>
+</tr>
+<tr class="row-even"><td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="dealing-with-missing-values">
+<h2>Dealing with missing values<a class="headerlink" href="#dealing-with-missing-values" title="Permalink to this heading">#</a></h2>
+<p>Missing values may arise in a dataset for various reasons. It could be that there was an issue with the collection of the data itself or how it was measured. Some patients may not have filled out a survey correctly or followed up on a visit to the clinic or the data is irrelevant to that particular biological sample. In the HIV data table above, you see that under the ART_Start column, there is a NA for all the HIV negative patients. This makes sense since an HIV negative patient is not eligible for ART treatment; therefore, a start date would be irrelevant to them.</p>
+<p>Many R functions and operations will take in account that NAs exist in your data, so when it comes to transforming or summarizing your data, it will naturally ignore those values. However, you can take a more proactive approach to removing NAs in your data if needed.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># Summarizes the total number of NAs per column
+colSums(is.na(data))
+
+# Remove all NAs in your data
+na.rm(data)
+
+# Remove NAs from a particular column
+filter(data, !is.name(column))
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Normal conditional operations in R don’t work the same with NAs. As with the filter example above, NAs need specific functions to identify them. Using the typical “== NA” operation does not work on NAs.</p>
+</div>
+</div>
+<div class="section" id="mutating-data">
+<h2>Mutating data<a class="headerlink" href="#mutating-data" title="Permalink to this heading">#</a></h2>
+<p>The last form of transformation that we will cover here in this textbook is mutating data. This is often done to create a new column in the data table based on conditions or values in the existing columns. For example, in the HIV data table shown above, instead of an ART_Start column, it might just be more meaningful to create a column that is in a logical format (ie. TRUE or FALSE) to define whether or not an HIV patient has received ART in the past. Note that there are some HIV positive patient with an NA listed under ART_Start while others have a year listed. This means that we have some HIV positive patients that have received ART in the past and some that have never received ART (hence the NA). See the code below on how we would <em>mutate</em> the data to create this new column after we filter out the HIV negative patients.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># Filter HIV data for positives only then mutate ART status
+# This uses the dplyr package
+hiv_data |&gt;
+  filter(HIV_Status == &quot;Positive&quot;) |&gt;
+  mutate(ART_Status = !is.na(ART_Start))
+# This will create a new column called ART_Status as TRUE or FALSE based on whether there is a year or not in the ART_Start column
+</pre></div>
+</div>
+<p>The above code would generate a new table that looks like this:</p>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="head"><p>HIV_Status</p></th>
+<th class="head"><p>Age</p></th>
+<th class="head"><p>CD4_Count</p></th>
+<th class="head"><p>Viral_Load</p></th>
+<th class="head"><p>ART_Start</p></th>
+<th class="head"><p>ART_Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Positive</p></td>
+<td><p>37</p></td>
+<td><p>176</p></td>
+<td><p>3662</p></td>
+<td><p>2018</p></td>
+<td><p>TRUE</p></td>
+</tr>
+<tr class="row-odd"><td><p>Positive</p></td>
+<td><p>24</p></td>
+<td><p>251</p></td>
+<td><p>28986</p></td>
+<td><p>2018</p></td>
+<td><p>TRUE</p></td>
+</tr>
+<tr class="row-even"><td><p>Positive</p></td>
+<td><p>40</p></td>
+<td><p>303</p></td>
+<td><p>738</p></td>
+<td><p>2012</p></td>
+<td><p>TRUE</p></td>
+</tr>
+<tr class="row-odd"><td><p>Positive</p></td>
+<td><p>41</p></td>
+<td><p>66</p></td>
+<td><p>520542</p></td>
+<td><p>NA</p></td>
+<td><p>FALSE</p></td>
+</tr>
+<tr class="row-even"><td><p>Positive</p></td>
+<td><p>59</p></td>
+<td><p>389</p></td>
+<td><p>ND</p></td>
+<td><p>2008</p></td>
+<td><p>TRUE</p></td>
+</tr>
+<tr class="row-odd"><td><p>Positive</p></td>
+<td><p>44</p></td>
+<td><p>120</p></td>
+<td><p>2747</p></td>
+<td><p>2018</p></td>
+<td><p>TRUE</p></td>
+</tr>
+<tr class="row-even"><td><p>Positive</p></td>
+<td><p>44</p></td>
+<td><p>575</p></td>
+<td><p>ND</p></td>
+<td><p>2008</p></td>
+<td><p>TRUE</p></td>
+</tr>
+<tr class="row-odd"><td><p>Positive</p></td>
+<td><p>48</p></td>
+<td><p>10</p></td>
+<td><p>15795</p></td>
+<td><p>2018</p></td>
+<td><p>TRUE</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+                <footer class="bd-footer-article">
+                  
+<div class="footer-article-items footer-article__inner">
+  
+    <div class="footer-article-item"><!-- Previous / next buttons -->
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="3_basic_r.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">3. Basics of R (Review from DSCI 100)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="5_summary.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">5. Data Summarization</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div></div>
+  
+</div>
+
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#filtering-or-subsetting-your-data">Filtering or subsetting your data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#confounding-variables">Confounding variables</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pivoting-your-data">Pivoting your data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dealing-with-missing-values">Dealing with missing values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mutating-data">Mutating data</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Evelyn Sun
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  <p class="copyright">
+    
+      © Copyright 2022.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

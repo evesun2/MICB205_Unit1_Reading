@@ -1,0 +1,12 @@
+# Table of contents
+# Learn more at https://jupyterbook.org/customize/toc.html
+
+format: jb-book
+root: intro
+chapters:
+- file: 1_data_features
+- file: 2_rstudio
+- file: 3_basic_r
+- file: 4_transformation
+- file: 5_summary
+- file: 6_ggplot
